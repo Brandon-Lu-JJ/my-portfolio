@@ -1,0 +1,44 @@
+.play {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 0.35);
+  transition:
+    transform var(--duration) var(--ease-out),
+    background-color var(--duration) var(--ease-out);
+}
+
+a.play:hover,
+button.play:hover {
+  background: var(--color-accent-hover);
+  transform: scale(1.05);
+}
+
+a.play:active,
+button.play:active {
+  transform: scale(0.97);
+}
+
+.sm {
+  width: 36px;
+  height: 36px;
+}
+
+.md {
+  width: 48px;
+  height: 48px;
+}
+
+.lg {
+  width: 56px;
+  height: 56px;
+}
+
+.icon {
+  width: 42%;
+  height: 42%;
+  margin-left: 6%;
+}

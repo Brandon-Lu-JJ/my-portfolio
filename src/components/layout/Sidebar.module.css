@@ -1,0 +1,171 @@
+.sidebar {
+  position: sticky;
+  top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: calc(100vh - var(--space-4));
+  height: calc(100dvh - var(--space-4));
+}
+
+.panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-subdued);
+  font-weight: 700;
+  transition: color var(--duration) var(--ease-out);
+}
+
+.navLink:hover,
+.active {
+  color: var(--color-text);
+}
+
+.navIcon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.library {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--space-4);
+}
+
+.libraryHeading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 var(--space-3) var(--space-3);
+  color: var(--color-text-subdued);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.libraryList {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.libraryLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration) var(--ease-out);
+}
+
+.libraryLink:hover {
+  background: rgb(255 255 255 / 0.07);
+}
+
+.libraryActive {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.libraryActive .libraryTitle {
+  color: var(--color-accent);
+}
+
+.thumb {
+  width: 48px;
+  flex-shrink: 0;
+}
+
+.libraryText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.libraryTitle {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.libraryMeta {
+  color: var(--color-text-subdued);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tablet: collapse to an icon rail. Labels stay available to assistive tech. */
+@media (max-width: 1024px) {
+  .panel {
+    padding: var(--space-2);
+  }
+
+  .brand,
+  .navLink,
+  .libraryHeading {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .libraryLink {
+    justify-content: center;
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+}

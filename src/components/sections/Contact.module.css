@@ -1,0 +1,127 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-accent) 18%, var(--color-card)),
+    var(--color-card) 60%
+  );
+}
+
+.lead {
+  max-width: 48ch;
+  margin-bottom: var(--space-5);
+  color: var(--color-text-subdued);
+  font-size: 1.0625rem;
+}
+
+.methods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.method {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration) var(--ease-out);
+}
+
+a.method:hover {
+  background: rgb(255 255 255 / 0.07);
+}
+
+.methodIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-elevated);
+}
+
+.methodLabel,
+.methodValue {
+  display: block;
+}
+
+.methodLabel {
+  color: var(--color-text-subdued);
+  font-size: 0.8125rem;
+}
+
+.methodValue {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid #5a5a5a;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  transition: border-color var(--duration) var(--ease-out);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--color-text-subdued);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--color-text);
+}
+
+.status {
+  min-height: 1.5em;
+  color: var(--color-accent);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .layout {
+    padding: var(--space-4);
+  }
+}

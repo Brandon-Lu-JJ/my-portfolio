@@ -1,0 +1,49 @@
+/* Zero-specificity base so consumers can resize/reshape via className. */
+:where(.artwork) {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--art-from), var(--art-to));
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+  container-type: inline-size;
+}
+
+:where(.circle) {
+  border-radius: 50%;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgb(255 255 255 / 0.92);
+}
+
+:where(.icon svg) {
+  width: 42cqi;
+  height: 42cqi;
+  stroke-width: 1.75;
+}
+
+.label {
+  position: absolute;
+  left: 8cqi;
+  right: 8cqi;
+  bottom: 7cqi;
+  font-size: clamp(0.75rem, 15cqi, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+  overflow-wrap: anywhere;
+}
