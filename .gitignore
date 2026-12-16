@@ -3,3 +3,7 @@ dist
 .DS_Store
 *.log
 .vite
+
+# APK is hosted as a GitHub Release asset, never committed
+public/downloads/
+*.apk

@@ -3,7 +3,7 @@ import type { Project } from '../../types';
 import { Section } from '../layout/Section';
 import { ProjectCard } from '../projects/ProjectCard';
 import { ProjectDialog } from '../projects/ProjectDialog';
-import { ProjectsMaintenance } from '../projects/ProjectsMaintenance';
+import { GameShowcase } from '../game/GameShowcase';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import styles from './Projects.module.css';
@@ -34,7 +34,7 @@ export function Projects({ projects, githubUrl }: ProjectsProps) {
   if (projects.length === 0) {
     return (
       <Section id="projects" title="Featured Projects">
-        <ProjectsMaintenance githubUrl={githubUrl} />
+        <GameShowcase githubUrl={githubUrl} />
       </Section>
     );
   }
@@ -57,6 +57,8 @@ export function Projects({ projects, githubUrl }: ProjectsProps) {
         )
       }
     >
+      <GameShowcase githubUrl={githubUrl} />
+
       <div className={styles.filters} role="group" aria-label="Filter projects by category">
         {categories.map((name) => (
           <Chip
