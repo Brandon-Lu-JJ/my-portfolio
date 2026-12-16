@@ -1,7 +1,9 @@
-import { Trophy } from 'lucide-react';
-import type { Achievement } from '../../types';
+import { useCallback, useEffect, useState } from 'react';
+import type { Achievement } from '../../data/achievements';
+import { AchievementCard } from '../achievements/AchievementCard';
+import { AchievementViewer } from '../achievements/AchievementViewer';
+import { readAchievementIdFromHash, writeAchievementHash } from '../achievements/share';
 import { Section } from '../layout/Section';
-import { Artwork } from '../ui/Artwork';
 import styles from './Achievements.module.css';
 
 interface AchievementsProps {
@@ -9,20 +11,44 @@ interface AchievementsProps {
 }
 
 export function Achievements({ achievements }: AchievementsProps) {
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  const open = useCallback((id: string) => {
+    setOpenId(id);
+    writeAchievementHash(id);
+  }, []);
+
+  const close = useCallback(() => {
+    setOpenId(null);
+    writeAchievementHash(null);
+  }, []);
+
+  // Open a linked achievement (`#achievement=<id>`) on load and when the hash changes.
+  useEffect(() => {
+    const syncFromHash = () => {
+      const id = readAchievementIdFromHash();
+      if (id && achievements.some((item) => item.id === id)) setOpenId(id);
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, [achievements]);
+
   return (
     <Section id="achievements" title="Achievements">
-      <ul className={styles.grid}>
-        {achievements.map((item) => (
-          <li key={item.id} className={styles.card}>
-            <Artwork palette={item.palette} icon={<Trophy />} shape="circle" className={styles.art} />
-            <h3 className={styles.title}>{item.title}</h3>
-            <p className={styles.meta}>
-              {item.issuer} · {item.year}
-            </p>
-            <p className={styles.description}>{item.description}</p>
-          </li>
-        ))}
-      </ul>
+      {achievements.length === 0 ? (
+        <p className={styles.empty}>Achievements will appear here soon.</p>
+      ) : (
+        <ul className={styles.grid}>
+          {achievements.map((item) => (
+            <li key={item.id}>
+              <AchievementCard item={item} onOpen={open} />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <AchievementViewer items={achievements} openId={openId} onSelect={open} onClose={close} />
     </Section>
   );
 }

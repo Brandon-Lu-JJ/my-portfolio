@@ -17,8 +17,8 @@ import { QuickLinks } from './components/sections/QuickLinks';
 import { Skills } from './components/sections/Skills';
 import { TopSongs } from './components/sections/TopSongs';
 import { sectionIds } from './data/navigation';
+import { achievements } from './data/achievements';
 import {
-  achievements,
   education,
   experience,
   photos,

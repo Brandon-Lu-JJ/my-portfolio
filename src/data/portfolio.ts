@@ -8,7 +8,6 @@
  */
 import { Code2, Layers, Palette as PaletteIcon, Server, Wrench } from 'lucide-react';
 import type {
-  Achievement,
   Education,
   Experience,
   Photo,
@@ -164,41 +163,6 @@ export const skillCategories: SkillCategory[] = [
     color: '#c2185b',
     icon: PaletteIcon,
     skills: ['Mobile Legends: Bang Bang', 'Clash Royale', 'Brawl Stars', 'Roblox'],
-  },
-];
-
-export const achievements: Achievement[] = [
-  {
-    id: 'ach-1',
-    title: '1st Place — 29th National SPM Bible Knowledge Quiz',
-    issuer: 'Federation of Christian Schools Malaysia',
-    year: '2025',
-    description: 'Won 1st place in the National SPM Bible Knowledge Quiz.',
-    palette: ['#f7971e', '#ffd200'],
-  },
-  {
-    id: 'ach-2',
-    title: '5th UMPSA X HUAWEI GAMECENTER',
-    issuer: 'UMPSA Hackathon',
-    year: '2026',
-    description: 'Participated in the 5th UMPSA X HUAWEI GAMECENTER Hackathon.',
-    palette: ['#00b4db', '#0083b0'],
-  },
-  {
-    id: 'ach-3',
-    title: 'How to Vibe Code like a UI/UX Designer',
-    issuer: 'Sunway Tech Club',
-    year: '2026',
-    description: 'Learned about the basics of UI/UX design and how to vibe code like a UI/UX designer.',
-    palette: ['#ff512f', '#dd2476'],
-  },
-  {
-    id: 'ach-4',
-    title: '12th IMU Science Discovery Challenge 2026',
-    issuer: 'IMU University',
-    year: '2026',
-    description: 'Participated in National Level, Pre-University Level.',
-    palette: ['#56ab2f', '#a8e063'],
   },
 ];
 

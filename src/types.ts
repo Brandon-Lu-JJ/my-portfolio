@@ -77,15 +77,6 @@ export interface SkillCategory {
   skills: string[];
 }
 
-export interface Achievement {
-  id: string;
-  title: string;
-  issuer: string;
-  year: string;
-  description: string;
-  palette: Palette;
-}
-
 export interface Song {
   id: string;
   title: string;
