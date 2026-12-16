@@ -74,7 +74,7 @@ export const game: Game = {
 
   // CONFIRM: short description
   summary:
-    'A 2D action game for Android where you fight back against mutated marine creatures: dodge hazards, battle mutated sea creatures and collect coins to keep the water clean.',
+    'A 2D action game for Android where you fight back against mutated marine creatures: dodge hazards, and collect coins to keep the ocean clean.',
 
   // CONFIRM: storyline
   story: [

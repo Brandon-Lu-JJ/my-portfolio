@@ -123,7 +123,7 @@ export const education: Education[] = [
     qualification: 'Sijil Pelajaran Malaysia(SPM)',
     institution: 'St.Joseph\'s Private Secondary School',
     period: '2021 – 2025',
-    details: ['Scout Uniform Body President', 'Graduated with 10A+'],
+    details: ['President of the Scout Uniform Body', 'Graduated with 10A+'],
     palette: ['#614385', '#516395'],
   },
 ];
