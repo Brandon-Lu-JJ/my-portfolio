@@ -1,0 +1,274 @@
+.carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* 28px hit area around a small pill, so dots stay easy to tap. */
+.dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill, 999px);
+  color: var(--color-text-muted);
+}
+
+.dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  transition:
+    width var(--duration) var(--ease-out),
+    background-color var(--duration) var(--ease-out);
+}
+
+.dot[data-soon='true']::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.dot:hover {
+  color: var(--color-text);
+}
+
+.dot[aria-selected='true'] {
+  width: 36px;
+  color: var(--color-accent);
+}
+
+.dot[aria-selected='true']::before {
+  width: 24px;
+  background: currentColor;
+  box-shadow: none;
+}
+
+.dot:focus-visible,
+.arrow:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.arrows {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition:
+    background-color var(--duration) var(--ease-out),
+    transform var(--duration) var(--ease-out);
+}
+
+.arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.arrow:hover {
+  background: var(--color-card);
+  transform: scale(1.06);
+}
+
+.arrow:active {
+  transform: scale(0.96);
+}
+
+/* ---------- 3D ring ---------- */
+
+.stage {
+  --card-width: 70%;
+  --shift: 68%;
+  --depth: -200px;
+  --turn: 40deg;
+  --shrink: 0.86;
+  --perspective: 1500px;
+
+  overflow-x: clip;
+  padding-block: var(--space-2) var(--space-4);
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.stage img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.stage[data-dragging='true'],
+.stage[data-dragging='true'] * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+.ring {
+  display: grid;
+  transform: translateX(var(--drag, 0px));
+  transition: transform 320ms var(--ease-out);
+}
+
+.stage[data-dragging='true'] .ring {
+  transition: none;
+}
+
+.card {
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: var(--card-width);
+  min-width: 0;
+  transform-origin: center;
+  transition:
+    transform 640ms cubic-bezier(0.22, 0.8, 0.24, 1),
+    opacity 480ms var(--ease-out),
+    filter 480ms var(--ease-out),
+    visibility 0s linear 640ms;
+}
+
+.cardBody {
+  min-width: 0;
+}
+
+.card[data-pos='active'] {
+  z-index: 3;
+  cursor: default;
+  transform: perspective(var(--perspective)) translateX(0) translateZ(0) rotateY(0deg) scale(1);
+  transition-delay: 0s;
+}
+
+.card[data-pos='prev'],
+.card[data-pos='next'] {
+  z-index: 2;
+  cursor: grab;
+  user-select: none;
+  filter: brightness(0.5) saturate(0.85);
+  transition-delay: 0s;
+}
+
+.card[data-pos='prev'] {
+  transform: perspective(var(--perspective)) translateX(calc(var(--shift) * -1))
+    translateZ(var(--depth)) rotateY(var(--turn)) scale(var(--shrink));
+}
+
+.card[data-pos='next'] {
+  transform: perspective(var(--perspective)) translateX(var(--shift)) translateZ(var(--depth))
+    rotateY(calc(var(--turn) * -1)) scale(var(--shrink));
+}
+
+.card[data-pos='prev']:hover,
+.card[data-pos='next']:hover {
+  filter: brightness(0.68) saturate(0.95);
+}
+
+.card[data-pos='far-prev'],
+.card[data-pos='far-next'] {
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  filter: brightness(0.4);
+}
+
+.card[data-pos='far-prev'] {
+  transform: perspective(var(--perspective)) translateX(calc(var(--shift) * -1.4))
+    translateZ(calc(var(--depth) * 1.8)) rotateY(var(--turn)) scale(var(--shrink));
+}
+
+.card[data-pos='far-next'] {
+  transform: perspective(var(--perspective)) translateX(calc(var(--shift) * 1.4))
+    translateZ(calc(var(--depth) * 1.8)) rotateY(calc(var(--turn) * -1)) scale(var(--shrink));
+}
+
+@media (min-width: 1100px) {
+  .stage {
+    --card-width: 64%;
+    --shift: 72%;
+    --turn: 44deg;
+  }
+}
+
+@media (max-width: 640px) {
+  .stage {
+    --card-width: 84%;
+    --shift: 66%;
+    --depth: -140px;
+    --turn: 30deg;
+    --shrink: 0.88;
+
+    --perspective: 1000px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    transition: none;
+  }
+
+  .card {
+    transition:
+      opacity 200ms linear,
+      visibility 0s linear 200ms;
+  }
+
+  .card[data-pos='prev'],
+  .card[data-pos='next'],
+  .card[data-pos='far-prev'],
+  .card[data-pos='far-next'] {
+    transform: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    filter: none;
+  }
+
+  .card[data-pos='active'] {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .arrow,
+  .dot::before {
+    transition: none;
+  }
+}
+
+/* Touch screens: every control reaches the 44px minimum tap size. */
+@media (pointer: coarse) {
+  .arrow {
+    width: var(--tap-size);
+    height: var(--tap-size);
+  }
+
+  .dot {
+    width: 32px;
+    height: var(--tap-size);
+  }
+
+  .dot[aria-selected='true'] {
+    width: 44px;
+  }
+}

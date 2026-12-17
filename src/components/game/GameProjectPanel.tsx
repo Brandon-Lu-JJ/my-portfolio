@@ -10,7 +10,6 @@ import {
 } from 'react';
 import { Download, X } from 'lucide-react';
 import type { Game } from '../../data/game';
-import { GAME_MEDIA } from '../../data/game';
 import { DOWNLOAD_TITLE, DownloadSection } from './DownloadSection';
 import { DetailBody, getDetailSections, type DetailSectionId } from './GameDetails';
 import styles from './GameProjectPanel.module.css';
@@ -54,7 +53,7 @@ export function GameProjectPanel({ game, open, tab, onTabChange, onClose }: Game
         id: 'download' as GameTabId,
         title: DOWNLOAD_TITLE,
         icon: <Download />,
-        content: <DownloadSection title={game.title} />,
+        content: <DownloadSection game={game} />,
       },
     ],
     [game],
@@ -156,7 +155,7 @@ export function GameProjectPanel({ game, open, tab, onTabChange, onClose }: Game
         <>
           <header className={styles.head}>
             <img
-              src={GAME_MEDIA.cover}
+              src={game.media.cover}
               alt=""
               className={styles.cover}
               width={96}

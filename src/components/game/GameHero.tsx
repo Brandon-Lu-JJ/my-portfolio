@@ -2,7 +2,6 @@ import { Download, PanelRightOpen } from 'lucide-react';
 import { PlayButton } from '../ui/PlayButton';
 import { Button } from '../ui/Button';
 import type { Game } from '../../data/game';
-import { GAME_MEDIA } from '../../data/game';
 import styles from './GameHero.module.css';
 
 interface GameHeroProps {
@@ -28,7 +27,7 @@ export function GameHero({
       <header className={styles.hero}>
         <div className={styles.cover}>
           <img
-            src={GAME_MEDIA.cover}
+            src={game.media.cover}
             alt={`${game.title} cover art`}
             width={640}
             height={640}

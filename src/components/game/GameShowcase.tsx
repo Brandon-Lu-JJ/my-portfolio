@@ -1,7 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { SocialIcon } from '../icons/SocialIcon';
-import { Button } from '../ui/Button';
-import { game, GAME_MEDIA } from '../../data/game';
+import type { Game } from '../../data/game';
 import { profile } from '../../data/portfolio';
 import { GameHero } from './GameHero';
 import { GameProjectPanel, type GameTabId } from './GameProjectPanel';
@@ -9,11 +7,14 @@ import { VideoPlayer, type VideoPlayerHandle } from './VideoPlayer';
 import styles from './GameShowcase.module.css';
 
 interface GameShowcaseProps {
-  githubUrl?: string;
+  game: Game;
 }
 
-/** Album-page style showcase: header and video up front, everything else behind "View Project". */
-export function GameShowcase({ githubUrl }: GameShowcaseProps) {
+/**
+ * One album-page style slide: header and video up front, everything else behind "View Project".
+ * The carousel mounts a fresh instance per project, so the video and panel always start reset.
+ */
+export function GameShowcase({ game }: GameShowcaseProps) {
   const playerRef = useRef<VideoPlayerHandle>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [tab, setTab] = useState<GameTabId>('details');
@@ -36,9 +37,9 @@ export function GameShowcase({ githubUrl }: GameShowcaseProps) {
 
       <VideoPlayer
         ref={playerRef}
-        src={GAME_MEDIA.video}
-        poster={GAME_MEDIA.poster}
-        cover={GAME_MEDIA.cover}
+        src={game.media.video}
+        poster={game.media.poster}
+        cover={game.media.cover}
         title={game.title}
         subtitle={`${profile.name} · Gameplay`}
         fallbackDuration={game.videoDuration}
@@ -53,21 +54,6 @@ export function GameShowcase({ githubUrl }: GameShowcaseProps) {
         onTabChange={setTab}
         onClose={() => setPanelOpen(false)}
       />
-
-      {githubUrl && (
-        <p className={styles.more}>
-          More projects are on the way. Follow along on GitHub.
-          <Button
-            href={githubUrl}
-            external
-            variant="outline"
-            size="sm"
-            icon={<SocialIcon platform="github" size={16} />}
-          >
-            Follow on GitHub
-          </Button>
-        </p>
-      )}
     </div>
   );
 }

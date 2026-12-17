@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { BookOpen, Check, Gamepad2, Info, UserRound, Wrench } from 'lucide-react';
 import { TagList } from '../ui/TagList';
 import type { Game } from '../../data/game';
-import { GAME_MEDIA } from '../../data/game';
 import styles from './GameDetails.module.css';
 
 export type DetailSectionId = 'details' | 'story' | 'features' | 'tools' | 'role';
@@ -25,7 +24,7 @@ export function getDetailSections(game: Game): DetailSection[] {
         <>
           <div className={styles.overview}>
             <img
-              src={GAME_MEDIA.cover}
+              src={game.media.cover}
               alt={`${game.title} cover art`}
               className={styles.thumb}
               width={160}

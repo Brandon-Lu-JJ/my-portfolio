@@ -3,7 +3,7 @@ import type { Project } from '../../types';
 import { Section } from '../layout/Section';
 import { ProjectCard } from '../projects/ProjectCard';
 import { ProjectDialog } from '../projects/ProjectDialog';
-import { GameShowcase } from '../game/GameShowcase';
+import { ShowcaseCarousel } from '../game/ShowcaseCarousel';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import styles from './Projects.module.css';
@@ -12,10 +12,9 @@ const ALL = 'All';
 
 interface ProjectsProps {
   projects: Project[];
-  githubUrl?: string;
 }
 
-export function Projects({ projects, githubUrl }: ProjectsProps) {
+export function Projects({ projects }: ProjectsProps) {
   const [category, setCategory] = useState(ALL);
   const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<Project | null>(null);
@@ -34,7 +33,7 @@ export function Projects({ projects, githubUrl }: ProjectsProps) {
   if (projects.length === 0) {
     return (
       <Section id="projects" title="Featured Projects">
-        <GameShowcase githubUrl={githubUrl} />
+        <ShowcaseCarousel />
       </Section>
     );
   }
@@ -57,7 +56,7 @@ export function Projects({ projects, githubUrl }: ProjectsProps) {
         )
       }
     >
-      <GameShowcase githubUrl={githubUrl} />
+      <ShowcaseCarousel />
 
       <div className={styles.filters} role="group" aria-label="Filter projects by category">
         {categories.map((name) => (

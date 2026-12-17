@@ -110,10 +110,7 @@ export default function App() {
             <Hero profile={profile} />
             <QuickLinks links={quickLinks} />
             <About profile={profile} />
-            <Projects
-              projects={projects}
-              githubUrl={profile.socials.find((social) => social.platform === 'github')?.url}
-            />
+            <Projects projects={projects} />
             <ExperienceSection experience={experience} />
             <EducationSection education={education} />
             <Skills categories={skillCategories} />

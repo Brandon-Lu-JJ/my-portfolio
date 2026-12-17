@@ -7,13 +7,13 @@ import {
   Smartphone,
   Tag,
 } from 'lucide-react';
-import { GAME_DOWNLOAD, GAME_MEDIA } from '../../data/game';
+import type { Game } from '../../data/game';
 import styles from './DownloadSection.module.css';
 
 export const DOWNLOAD_TITLE = 'Download Game';
 
 interface DownloadSectionProps {
-  title: string;
+  game: Game;
 }
 
 const INSTALL_STEPS = [
@@ -25,14 +25,15 @@ const INSTALL_STEPS = [
 ];
 
 /** Prominent green download call-to-action with install help. The APK is only ever downloaded. */
-export function DownloadSection({ title }: DownloadSectionProps) {
+export function DownloadSection({ game }: DownloadSectionProps) {
+  const { title, download, media } = game;
   const [isAndroid] = useState(() => /android/i.test(globalThis.navigator?.userAgent ?? ''));
 
   const specs = [
-    { icon: <HardDrive />, label: 'File size', value: GAME_DOWNLOAD.fileSize },
-    { icon: <Smartphone />, label: 'Requires', value: GAME_DOWNLOAD.minAndroid },
-    { icon: <Cpu />, label: 'Device', value: GAME_DOWNLOAD.architecture },
-    { icon: <Tag />, label: 'Version', value: GAME_DOWNLOAD.version },
+    { icon: <HardDrive />, label: 'File size', value: download.fileSize },
+    { icon: <Smartphone />, label: 'Requires', value: download.minAndroid },
+    { icon: <Cpu />, label: 'Device', value: download.architecture },
+    { icon: <Tag />, label: 'Version', value: download.version },
   ];
 
   return (
@@ -45,7 +46,7 @@ export function DownloadSection({ title }: DownloadSectionProps) {
           </h3>
           <p className={styles.lead}>
             Play {title} on your own phone. It installs like any other app and plays in{' '}
-            {GAME_DOWNLOAD.orientation.toLowerCase()}.
+            {download.orientation.toLowerCase()}.
           </p>
 
           <ul className={styles.specs}>
@@ -65,8 +66,8 @@ export function DownloadSection({ title }: DownloadSectionProps) {
 
         <div className={styles.cta}>
           <a
-            href={GAME_MEDIA.apk}
-            download={GAME_DOWNLOAD.fileName}
+            href={media.apk}
+            download={download.fileName}
             type="application/vnd.android.package-archive"
             className={styles.button}
           >
@@ -74,7 +75,7 @@ export function DownloadSection({ title }: DownloadSectionProps) {
             <span className={styles.buttonText}>
               <strong>Download Game</strong>
               <small>
-                {GAME_DOWNLOAD.fileName} · {GAME_DOWNLOAD.fileSize}
+                {download.fileName} · {download.fileSize}
               </small>
             </span>
           </a>

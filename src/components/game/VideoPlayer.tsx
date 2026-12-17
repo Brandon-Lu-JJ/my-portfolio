@@ -262,6 +262,7 @@ export function VideoPlayer({
     <div
       ref={playerRef}
       id="game-player"
+      data-video-player
       className={styles.player}
       data-fullscreen={fullscreen}
       onKeyDown={handleKeyDown}

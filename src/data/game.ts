@@ -1,33 +1,50 @@
 /**
- * Everything the game showcase in "Featured Projects" displays lives in this file.
+ * Data for one game showcase in "Featured Projects" (this file holds Tidal Trash Clash).
+ * The carousel list itself, and how to add or replace a project, is in ./showcases.ts.
  *
  * Files you can swap (keep the same path, or edit the paths below):
  *   public/media/game-gameplay.mp4        gameplay / trailer video (H.264 + AAC, 720p recommended)
- *   GAME_MEDIA.apk                         Android installer, hosted as a GitHub Release asset
+ *   media.apk                              Android installer, hosted as a GitHub Release asset
  *   public/images/game/*.jpg               cover and video poster
  *
  * Fields marked CONFIRM are draft wording inferred from the promo video and the APK.
  * Replace them with your own details.
  */
 
-export const GAME_MEDIA = {
+export interface GameMedia {
   /** Gameplay video. Served from /public, so the URL starts at the site root. */
-  video: '/media/game-gameplay.mp4',
+  video: string;
   /** Shown before the video is played. */
-  poster: '/images/game/poster.jpg',
+  poster: string;
   /** Square album-style cover art. */
-  cover: '/images/game/cover.jpg',
+  cover: string;
   /**
-   * Direct download URL of the APK attached to the GitHub Release (tag v1.0.0).
+   * Direct download URL of the APK attached to the GitHub Release.
    * GitHub serves release assets with Content-Disposition: attachment, so the browser
    * downloads the file even though cross-origin links ignore the `download` attribute.
-   * The saved file name is the asset's name, so upload it as GAME_DOWNLOAD.fileName.
+   * The saved file name is the asset's name, so upload it as `download.fileName`.
    */
-  apk: 'https://github.com/Brandon-Lu-JJ/my-portfolio/releases/download/v1.0.0/Tidal.Trash.Clash.BETA.apk',
-} as const;
+  apk: string;
+}
 
-export const GAME_DOWNLOAD = {
+export interface GameDownload {
   /** Name of the release asset, which is also the name the browser saves it as. */
+  fileName: string;
+  fileSize: string;
+  version: string;
+  minAndroid: string;
+  architecture: string;
+  orientation: string;
+}
+
+const TIDAL_MEDIA: GameMedia = {
+  video: '/media/game-gameplay.mp4',
+  poster: '/images/game/poster.jpg',
+  cover: '/images/game/cover.jpg',
+  apk: 'https://github.com/Brandon-Lu-JJ/my-portfolio/releases/download/v1.0.0/Tidal.Trash.Clash.BETA.apk',
+};
+
+const TIDAL_DOWNLOAD: GameDownload = {
   fileName: 'Tidal.Trash.Clash.BETA.apk',
   /** 38,118,640 bytes. Update when you upload a different APK. */
   fileSize: '38.1 MB',
@@ -36,7 +53,7 @@ export const GAME_DOWNLOAD = {
   minAndroid: 'Android 7.0 or newer',
   architecture: '64-bit ARM (arm64-v8a)',
   orientation: 'Landscape',
-} as const;
+};
 
 export interface GameFeature {
   title: string;
@@ -49,6 +66,8 @@ export interface GameDetail {
 }
 
 export interface Game {
+  /** Unique and stable, e.g. "tidal-trash-clash". */
+  id: string;
   title: string;
   tagline: string;
   /** Small label above the title, e.g. "Mobile game". */
@@ -63,9 +82,12 @@ export interface Game {
   tools: string[];
   role: string;
   contributions: string[];
+  media: GameMedia;
+  download: GameDownload;
 }
 
-export const game: Game = {
+export const tidalTrashClash: Game = {
+  id: 'tidal-trash-clash',
   title: 'Tidal Trash Clash',
   tagline: 'Clean up the tide before the trash takes over.',
   kind: 'Mobile game',
@@ -87,7 +109,7 @@ export const game: Game = {
     { label: 'Genre', value: '2D action' },
     { label: 'Platform', value: 'Android' },
     { label: 'Engine', value: 'Godot' },
-    { label: 'Version', value: GAME_DOWNLOAD.version },
+    { label: 'Version', value: TIDAL_DOWNLOAD.version },
     { label: 'Origin', value: '5TH UMPSA × HUAWEI GameCenter Hackathon' },
     { label: 'Status', value: 'Playable prototype' },
   ],
@@ -111,4 +133,7 @@ export const game: Game = {
     'Android build, testing and APK release',
     'Promotional video and portfolio showcase',
   ],
+
+  media: TIDAL_MEDIA,
+  download: TIDAL_DOWNLOAD,
 };
