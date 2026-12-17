@@ -43,7 +43,7 @@ export function Footer({ name, email, socials }: FooterProps) {
           </ul>
         </div>
 
-        <div>
+        <div className={styles.contact}>
           <h2 className={styles.heading}>Say hello</h2>
           <a href={`mailto:${email}`} className={styles.link}>
             {email}

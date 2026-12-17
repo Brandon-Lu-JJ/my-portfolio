@@ -514,3 +514,16 @@
     transform: none;
   }
 }
+
+/* Touch screens: every control reaches the 44px minimum tap size. */
+@media (pointer: coarse) {
+  .playButton {
+    width: var(--tap-size);
+    height: var(--tap-size);
+  }
+
+  .iconButton {
+    width: var(--tap-size);
+    height: var(--tap-size);
+  }
+}

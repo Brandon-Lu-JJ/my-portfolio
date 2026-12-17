@@ -79,4 +79,21 @@
   .columns {
     grid-template-columns: 1fr 1fr;
   }
+
+  .contact {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Touch screens: every control reaches the 44px minimum tap size. */
+@media (pointer: coarse) {
+  .socialButton {
+    width: var(--tap-size);
+    height: var(--tap-size);
+  }
+
+  .link {
+    display: inline-block;
+    padding-block: 10px;
+  }
 }

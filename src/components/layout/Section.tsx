@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useReveal } from '../../hooks/useReveal';
 import styles from './Section.module.css';
 
 interface SectionProps {
@@ -12,9 +13,16 @@ interface SectionProps {
 
 export function Section({ id, title, subtitle, action, children }: SectionProps) {
   const headingId = `${id}-heading`;
+  const { ref, state } = useReveal<HTMLElement>();
 
   return (
-    <section id={id} className={styles.section} aria-labelledby={headingId}>
+    <section
+      ref={ref}
+      id={id}
+      className={styles.section}
+      data-reveal={state}
+      aria-labelledby={headingId}
+    >
       <header className={styles.header}>
         <div>
           {subtitle && <p className={styles.subtitle}>{subtitle}</p>}

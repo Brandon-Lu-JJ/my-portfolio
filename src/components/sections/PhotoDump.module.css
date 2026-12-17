@@ -14,11 +14,16 @@
   grid-column: span 2;
 }
 
+/* A tall tile at the very end would leave a gap beneath it, so it sits as a regular tile. */
+.tall:last-child {
+  grid-row: auto;
+}
+
 .figure {
   position: relative;
   height: 100%;
   overflow: hidden;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-card);
 }
 
 .art {

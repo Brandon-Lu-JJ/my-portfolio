@@ -4,7 +4,7 @@
   flex-direction: column;
   height: 100%;
   padding: var(--space-3);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-card);
   background: var(--color-card);
   transition: background-color 300ms var(--ease-out);
 }
@@ -51,7 +51,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-card);
 }
 
 .open:focus-visible {
@@ -112,4 +112,12 @@
 .iconLink:hover {
   color: var(--color-text);
   background: rgb(255 255 255 / 0.1);
+}
+
+/* Touch screens: every control reaches the 44px minimum tap size. */
+@media (pointer: coarse) {
+  .iconLink {
+    width: var(--tap-size);
+    height: var(--tap-size);
+  }
 }

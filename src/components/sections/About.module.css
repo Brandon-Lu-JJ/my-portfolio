@@ -6,7 +6,7 @@
 
 .card {
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   background: var(--color-card);
 }
 
@@ -67,11 +67,16 @@
   margin: 0;
 }
 
+/* An odd tile out stretches across the row instead of leaving a hole. */
+.stat:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .stat {
   display: flex;
   flex-direction: column-reverse;
   padding: var(--space-4);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   background: var(--color-card);
 }
 
@@ -90,7 +95,7 @@
 .currently {
   flex: 1;
   padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   background: var(--color-card);
 }
 
@@ -125,13 +130,21 @@
   }
 
   .stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .stat:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
 
 @media (max-width: 640px) {
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .cover {

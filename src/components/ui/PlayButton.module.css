@@ -42,3 +42,11 @@ button.play:active {
   height: 42%;
   margin-left: 6%;
 }
+
+/* Touch screens: every control reaches the 44px minimum tap size. */
+@media (pointer: coarse) {
+  .sm {
+    width: var(--tap-size);
+    height: var(--tap-size);
+  }
+}

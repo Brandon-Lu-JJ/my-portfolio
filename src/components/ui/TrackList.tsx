@@ -35,7 +35,7 @@ export function TrackList({
   trailingIsDuration = false,
 }: TrackListProps) {
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${trailingIsDuration ? '' : styles.wide}`}>
       <div className={styles.headerRow} aria-hidden>
         <span className={styles.index}>#</span>
         <span>{titleHeading}</span>

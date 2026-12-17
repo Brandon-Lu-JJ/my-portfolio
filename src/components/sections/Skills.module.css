@@ -1,17 +1,27 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
 .tile {
   position: relative;
+  grid-column: span 2;
   min-height: 180px;
   padding: var(--space-4);
-  padding-right: 88px;
   overflow: hidden;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-card);
   background: var(--tile-color);
+}
+
+/* Three tiles per row; a short last row shares the width evenly instead of leaving a hole. */
+.tile:last-child:nth-child(3n + 1) {
+  grid-column: span 6;
+}
+
+.tile:last-child:nth-child(3n + 2),
+.tile:nth-last-child(2):nth-child(3n + 1) {
+  grid-column: span 3;
 }
 
 .name {
@@ -27,6 +37,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  padding-right: 72px;
 }
 
 .skill {
@@ -61,4 +72,34 @@
 
 .tile:hover .badge {
   transform: rotate(18deg) scale(1.05);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile,
+  .tile:last-child:nth-child(3n + 1),
+  .tile:last-child:nth-child(3n + 2),
+  .tile:nth-last-child(2):nth-child(3n + 1) {
+    grid-column: auto;
+  }
+
+  .tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .tile,
+  .tile:last-child:nth-child(odd) {
+    grid-column: auto;
+    min-height: 148px;
+  }
 }

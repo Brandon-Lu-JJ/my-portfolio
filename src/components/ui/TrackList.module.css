@@ -1,5 +1,6 @@
 .wrapper {
   --track-columns: 32px minmax(0, 4fr) minmax(0, 2fr) minmax(120px, 1.2fr);
+  --thumb-size: 44px;
 }
 
 .headerRow,
@@ -46,7 +47,7 @@
 }
 
 .thumb {
-  width: 44px;
+  width: var(--thumb-size);
   flex-shrink: 0;
 }
 
@@ -87,12 +88,40 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Small screens keep every column: the detail and trailing text drop beneath the title. */
 @media (max-width: 900px) {
   .wrapper {
     --track-columns: 24px minmax(0, 1fr) auto;
   }
 
-  .detail {
+  .row {
+    grid-template-areas:
+      'index main trailing'
+      '. detail detail';
+    row-gap: 0;
+  }
+
+  .row .index {
+    grid-area: index;
+  }
+
+  .row .main {
+    grid-area: main;
+  }
+
+  .row .trailing {
+    grid-area: trailing;
+  }
+
+  .row .detail {
+    grid-area: detail;
+    padding-top: 0;
+    padding-left: calc(var(--thumb-size) + var(--space-3));
+    padding-bottom: var(--space-1);
+    color: var(--color-text-muted);
+  }
+
+  .headerRow .detail {
     display: none;
   }
 }
@@ -113,6 +142,12 @@
     padding-right: var(--space-2);
   }
 
+  .row {
+    grid-template-areas:
+      'main trailing'
+      'detail detail';
+  }
+
   .index {
     display: none;
   }
@@ -120,5 +155,24 @@
   .trailing {
     align-self: start;
     font-size: 0.8125rem;
+  }
+
+  /* A long text trailing column (a date range) gets its own line instead of squeezing the title. */
+  .wide {
+    --track-columns: minmax(0, 1fr);
+  }
+
+  .wide .row {
+    grid-template-areas:
+      'main'
+      'detail'
+      'trailing';
+  }
+
+  .wide .trailing {
+    justify-self: start;
+    padding-top: 0;
+    padding-left: calc(var(--thumb-size) + var(--space-3));
+    text-align: left;
   }
 }
