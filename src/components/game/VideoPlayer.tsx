@@ -44,6 +44,8 @@ interface VideoPlayerProps {
   /** Shown as the total time until the browser reports the real duration. */
   fallbackDuration: string;
   fallbackHref: string;
+  /** When given, the fallback link calls this instead of navigating. */
+  onFallbackClick?: () => void;
   ref?: Ref<VideoPlayerHandle>;
 }
 
@@ -72,6 +74,7 @@ export function VideoPlayer({
   subtitle,
   fallbackDuration,
   fallbackHref,
+  onFallbackClick,
   ref,
 }: VideoPlayerProps) {
   const playerRef = useRef<HTMLDivElement>(null);
@@ -305,7 +308,15 @@ export function VideoPlayer({
         {failed ? (
           <div className={styles.error} role="alert">
             <p className={styles.errorTitle}>The gameplay video isn’t available right now.</p>
-            <a href={fallbackHref} className={styles.errorLink}>
+            <a
+              href={fallbackHref}
+              className={styles.errorLink}
+              onClick={(event) => {
+                if (!onFallbackClick) return;
+                event.preventDefault();
+                onFallbackClick();
+              }}
+            >
               Jump to the download instead
             </a>
           </div>

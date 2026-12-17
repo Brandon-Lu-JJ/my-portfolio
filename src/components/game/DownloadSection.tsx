@@ -10,6 +10,8 @@ import {
 import { GAME_DOWNLOAD, GAME_MEDIA } from '../../data/game';
 import styles from './DownloadSection.module.css';
 
+export const DOWNLOAD_TITLE = 'Download Game';
+
 interface DownloadSectionProps {
   title: string;
 }
@@ -39,7 +41,7 @@ export function DownloadSection({ title }: DownloadSectionProps) {
         <div className={styles.copy}>
           <p className={styles.eyebrow}>Free · Android APK</p>
           <h3 id="game-download-heading" className={styles.heading}>
-            Download Game
+            {DOWNLOAD_TITLE}
           </h3>
           <p className={styles.lead}>
             Play {title} on your own phone. It installs like any other app and plays in{' '}

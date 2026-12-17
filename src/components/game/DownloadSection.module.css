@@ -247,6 +247,22 @@
   flex-shrink: 0;
 }
 
+/* The section lives inside the project panel, so it follows the panel's width. */
+@container (max-width: 760px) {
+  .top,
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+@container (max-width: 480px) {
+  .specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 860px) {
   .top,
   .body {

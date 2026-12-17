@@ -1,11 +1,10 @@
-import { useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { SocialIcon } from '../icons/SocialIcon';
 import { Button } from '../ui/Button';
 import { game, GAME_MEDIA } from '../../data/game';
 import { profile } from '../../data/portfolio';
-import { DownloadSection } from './DownloadSection';
-import { GameDetails } from './GameDetails';
 import { GameHero } from './GameHero';
+import { GameProjectPanel, type GameTabId } from './GameProjectPanel';
 import { VideoPlayer, type VideoPlayerHandle } from './VideoPlayer';
 import styles from './GameShowcase.module.css';
 
@@ -13,9 +12,16 @@ interface GameShowcaseProps {
   githubUrl?: string;
 }
 
-/** Album-page style showcase for the game: header, video player, info cards and download. */
+/** Album-page style showcase: header and video up front, everything else behind "View Project". */
 export function GameShowcase({ githubUrl }: GameShowcaseProps) {
   const playerRef = useRef<VideoPlayerHandle>(null);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [tab, setTab] = useState<GameTabId>('details');
+
+  const openPanel = useCallback((next: GameTabId) => {
+    setTab(next);
+    setPanelOpen(true);
+  }, []);
 
   return (
     <div className={styles.showcase}>
@@ -24,6 +30,8 @@ export function GameShowcase({ githubUrl }: GameShowcaseProps) {
         authorName={profile.name}
         authorAvatar={profile.avatar}
         onPlay={() => playerRef.current?.playAndReveal()}
+        onViewProject={() => openPanel('details')}
+        onDownload={() => openPanel('download')}
       />
 
       <VideoPlayer
@@ -35,15 +43,16 @@ export function GameShowcase({ githubUrl }: GameShowcaseProps) {
         subtitle={`${profile.name} · Gameplay`}
         fallbackDuration={game.videoDuration}
         fallbackHref="#game-download"
+        onFallbackClick={() => openPanel('download')}
       />
 
-      <div className={styles.deferred}>
-        <GameDetails game={game} />
-      </div>
-
-      <div className={styles.deferred}>
-        <DownloadSection title={game.title} />
-      </div>
+      <GameProjectPanel
+        game={game}
+        open={panelOpen}
+        tab={tab}
+        onTabChange={setTab}
+        onClose={() => setPanelOpen(false)}
+      />
 
       {githubUrl && (
         <p className={styles.more}>

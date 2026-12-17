@@ -4,15 +4,6 @@
   gap: var(--space-5);
 }
 
-/* Below-the-fold blocks skip layout and paint until they are near the viewport. */
-.deferred {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
-}
-
 .more {
   display: flex;
   flex-wrap: wrap;
