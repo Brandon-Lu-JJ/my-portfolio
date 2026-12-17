@@ -1,16 +1,90 @@
+.wrap {
+  container-type: inline-size;
+}
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   list-style: none;
 }
 
-.empty {
-  color: var(--color-text-muted);
+@container (min-width: 520px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-@media (max-width: 480px) {
+@container (min-width: 840px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+.dots {
+  display: none;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-text-muted);
+  opacity: 0.5;
+  transition:
+    width var(--duration) var(--ease-out),
+    opacity var(--duration) var(--ease-out),
+    background-color var(--duration) var(--ease-out);
+}
+
+.dot[data-active='true'] {
+  width: 18px;
+  background: var(--color-accent);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
+}
+
+/* Phones: one swipeable row. Cards snap into place with the next one peeking in, and the row
+   bleeds to the screen edges so it reads as a shelf rather than a clipped column. */
+@container (max-width: 519px) {
+  .grid {
+    --row-bleed: var(--content-padding);
+    position: relative;
+    display: flex;
+    margin-inline: calc(-1 * var(--row-bleed));
+    margin-block: -6px -12px;
+    padding: 6px var(--row-bleed) 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--row-bleed);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .grid > li {
+    flex: 0 0 min(78cqi, 320px);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .dots {
+    display: flex;
+  }
+}
+
+.empty {
+  color: var(--color-text-muted);
 }
