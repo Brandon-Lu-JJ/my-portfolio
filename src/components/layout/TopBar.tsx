@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Button } from '../ui/Button';
 import { PlayButton } from '../ui/PlayButton';
+import { SoundToggle } from '../ui/SoundToggle';
 import styles from './TopBar.module.css';
 
 interface TopBarProps {
@@ -29,9 +30,12 @@ export function TopBar({ name, avatar, color, condensed }: TopBarProps) {
           <span className={styles.name}>{name}</span>
         </div>
       </div>
-      <Button href="#contact" size="sm">
-        Hire me
-      </Button>
+      <div className={styles.end}>
+        <SoundToggle />
+        <Button href="#contact" size="sm">
+          Hire me
+        </Button>
+      </div>
     </header>
   );
 }

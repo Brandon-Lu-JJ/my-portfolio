@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/figtree';
 import './styles/global.css';
 import App from './App';
+import { initSound } from './audio/sound';
+
+initSound();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

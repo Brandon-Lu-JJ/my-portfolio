@@ -23,6 +23,13 @@
   min-width: 0;
 }
 
+.end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 .avatar {
   display: none;
   width: 32px;
