@@ -1,4 +1,5 @@
 import { tidalTrashClash, type Game } from './game';
+import { newslify } from './newslify';
 import { roadToDoomsday, type WebsiteProject } from './roadToDoomsday';
 
 /**
@@ -6,7 +7,7 @@ import { roadToDoomsday, type WebsiteProject } from './roadToDoomsday';
  *
  * Add a project:
  *   1. Describe it like Tidal Trash Clash in ./game.ts (or a new file with the same `Game` shape),
- *      or like Road to Doomsday in ./roadToDoomsday.ts for a website.
+ *      or like Road to Doomsday in ./roadToDoomsday.ts and Newslify in ./newslify.ts for a website.
  *   2. Put its files in /public (video, poster, cover, screenshots) and host the APK, then point `media` at them.
  *   3. Replace a placeholder below with `{ kind: 'game', id: game.id, game }` or
  *      `{ kind: 'website', id: site.id, site }`.
@@ -22,5 +23,5 @@ export type Showcase =
 export const showcases: Showcase[] = [
   { kind: 'game', id: tidalTrashClash.id, game: tidalTrashClash },
   { kind: 'website', id: roadToDoomsday.id, site: roadToDoomsday },
-  { kind: 'coming-soon', id: 'coming-soon-2' },
+  { kind: 'website', id: newslify.id, site: newslify },
 ];
