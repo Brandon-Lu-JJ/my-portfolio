@@ -1,0 +1,221 @@
+.showcase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.wrap {
+  container-type: inline-size;
+}
+
+/* Same album-page header as the game slide, tinted with the site's own navy. */
+.hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgb(40 70 120 / 0.6), transparent 60%),
+    linear-gradient(180deg, #14213d 0%, #12192b 70%, var(--color-card) 100%);
+}
+
+.cover {
+  width: clamp(120px, 32cqi, 232px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #0b1020;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.55);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.hero:hover .cover {
+  transform: scale(1.02) rotate(-0.6deg);
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.kind {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(1.75rem, 7cqi, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+
+.tagline {
+  color: rgb(255 255 255 / 0.8);
+  font-size: 1.0625rem;
+}
+
+.description {
+  max-width: 60ch;
+  color: rgb(255 255 255 / 0.72);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-size: 0.875rem;
+}
+
+.credits span {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+/* Screenshot of the live site; the whole frame opens it. */
+.preview {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  background: #0b1020;
+  box-shadow: var(--shadow-card);
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.preview:hover img {
+  transform: scale(1.02);
+}
+
+.preview:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  transition: background-color var(--duration) var(--ease-out);
+}
+
+.section:hover {
+  background: var(--color-card-hover);
+}
+
+.sectionMeta {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sectionText {
+  color: var(--color-text-subdued);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+@container (max-width: 520px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: var(--space-5) var(--space-4) var(--space-4);
+    text-align: center;
+  }
+
+  .cover {
+    width: clamp(150px, 56cqi, 232px);
+  }
+
+  .text {
+    align-items: center;
+  }
+
+  .credits,
+  .actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero:hover .cover,
+  .preview:hover img {
+    transform: none;
+  }
+
+  .preview img {
+    transition: none;
+  }
+}

@@ -12,6 +12,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { showcases, type Showcase } from '../../data/showcases';
 import { ComingSoonSlide } from './ComingSoonSlide';
 import { GameShowcase } from './GameShowcase';
+import { WebsiteShowcase } from './WebsiteShowcase';
 import styles from './ShowcaseCarousel.module.css';
 
 const DRAG_START = 6;
@@ -25,7 +26,8 @@ const NO_DRAG =
   'button, a, input, select, textarea, summary, label, [role="slider"], [role="tab"], dialog';
 const TYPING = 'input, textarea, select, [contenteditable=""], [contenteditable="true"]';
 
-const labelOf = (item: Showcase) => (item.kind === 'game' ? item.game.title : COMING_SOON);
+const labelOf = (item: Showcase) =>
+  item.kind === 'game' ? item.game.title : item.kind === 'website' ? item.site.title : COMING_SOON;
 
 interface Drag {
   id: number;
@@ -308,6 +310,8 @@ export function ShowcaseCarousel() {
                 <div className={styles.cardBody} inert={!active}>
                   {item.kind === 'game' ? (
                     <GameShowcase key={`${item.id}:${active}`} game={item.game} />
+                  ) : item.kind === 'website' ? (
+                    <WebsiteShowcase site={item.site} />
                   ) : (
                     <ComingSoonSlide />
                   )}
