@@ -1,0 +1,51 @@
+.text {
+  display: inline;
+}
+
+/* Keep words whole so the line wraps between words, never inside one. */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* The clip window. Extra padding keeps ascenders and descenders from being cut off, and the
+   matching negative margins cancel it so the line keeps its normal height (no layout shift). */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.12em 0.04em 0.16em;
+  margin: -0.12em -0.04em -0.16em;
+  vertical-align: bottom;
+}
+
+/* No resting transform here: the hidden start position lives only in the keyframes, with
+   fill-mode both holding it through the delay. If the animation never runs, the letters simply
+   sit in place and stay readable. */
+.letter {
+  display: inline-block;
+  animation: lift 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes lift {
+  from {
+    transform: translateY(115%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Section headings wait for their scroll reveal before lifting in. */
+.text[data-play='false'] .letter {
+  transform: translateY(115%);
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .letter {
+    transform: none;
+    animation: none;
+  }
+}

@@ -2,6 +2,7 @@ import { BadgeCheck, MapPin } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import type { Profile } from '../../types';
 import { SocialIcon } from '../icons/SocialIcon';
+import { MaskedText } from '../ui/MaskedText';
 import { Button } from '../ui/Button';
 import { PlayButton } from '../ui/PlayButton';
 import styles from './Hero.module.css';
@@ -32,7 +33,7 @@ export function Hero({ profile }: HeroProps) {
             {profile.status}
           </p>
           <h1 id="hero-title" className={styles.name}>
-            {profile.name}
+            <MaskedText text={profile.name} delay={120} stagger={42} />
           </h1>
           <p className={styles.meta}>
             <span>{profile.role}</span>

@@ -3,6 +3,7 @@ import type { Palette } from '../../types';
 import { getGreeting } from '../../utils/greeting';
 import { Artwork } from '../ui/Artwork';
 import { PlayButton } from '../ui/PlayButton';
+import { MaskedText } from '../ui/MaskedText';
 import styles from './QuickLinks.module.css';
 
 export interface QuickLink {
@@ -22,7 +23,7 @@ export function QuickLinks({ links }: QuickLinksProps) {
   return (
     <section className={styles.quickLinks} aria-labelledby="quick-links-heading">
       <h2 id="quick-links-heading" className={styles.heading}>
-        {getGreeting()}
+        <MaskedText text={getGreeting()} delay={900} stagger={30} />
       </h2>
       <ul className={styles.grid}>
         {links.map((link) => (

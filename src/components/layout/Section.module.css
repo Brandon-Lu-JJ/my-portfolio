@@ -3,16 +3,6 @@
   scroll-margin-top: var(--anchor-offset);
 }
 
-/* Sections fade in once as they scroll into view. Opacity only: a transform would shift the box
-   that anchor links scroll to, so jumps would land off target. Skipped for reduced motion and print. */
-.section[data-reveal='pending'] {
-  opacity: 0;
-}
-
-.section[data-reveal='shown'] {
-  transition: opacity 600ms var(--ease-out);
-}
-
 .header {
   display: flex;
   align-items: flex-end;
@@ -34,9 +24,43 @@
   line-height: 1.2;
 }
 
-@media (prefers-reduced-motion: reduce), print {
-  .section[data-reveal] {
+/* Scroll reveal, masked-lift style: the heading letters rise out of their masks (MaskedText)
+   and the content follows with a short fade and lift. Only inner elements move, so the section
+   box never shifts and anchor links land true. Reduced motion and print show everything at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-reveal='pending'] .subtitle,
+  .section[data-reveal='pending'] .header > :last-child:not(:first-child),
+  .section[data-reveal='pending'] .body {
+    opacity: 0;
+  }
+
+  .section[data-reveal='shown'] .subtitle,
+  .section[data-reveal='shown'] .header > :last-child:not(:first-child),
+  .section[data-reveal='shown'] .body {
+    animation: section-rise 600ms var(--ease-out) both;
+  }
+
+  .section[data-reveal='shown'] .body {
+    animation-delay: 220ms;
+  }
+}
+
+@keyframes section-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
     opacity: 1;
-    transition: none;
+    transform: none;
+  }
+}
+
+@media print {
+  .section[data-reveal] * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 }

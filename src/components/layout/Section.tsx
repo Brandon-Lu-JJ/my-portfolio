@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useReveal } from '../../hooks/useReveal';
+import { MaskedText } from '../ui/MaskedText';
 import styles from './Section.module.css';
 
 interface SectionProps {
@@ -13,7 +14,7 @@ interface SectionProps {
 
 export function Section({ id, title, subtitle, action, children }: SectionProps) {
   const headingId = `${id}-heading`;
-  const { ref, state } = useReveal<HTMLElement>();
+  const { ref, state } = useReveal<HTMLElement>(id);
 
   return (
     <section
@@ -27,12 +28,16 @@ export function Section({ id, title, subtitle, action, children }: SectionProps)
         <div>
           {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           <h2 id={headingId} className={styles.title}>
-            {title}
+            {state ? (
+              <MaskedText text={title} delay={80} stagger={28} play={state === 'shown'} />
+            ) : (
+              title
+            )}
           </h2>
         </div>
         {action}
       </header>
-      {children}
+      <div className={styles.body}>{children}</div>
     </section>
   );
 }
