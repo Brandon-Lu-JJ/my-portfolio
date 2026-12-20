@@ -4,6 +4,11 @@ dist
 *.log
 .vite
 
+# Local secrets and machine-specific env files
+.env
+.env.local
+.env.*.local
+
 # APK is hosted as a GitHub Release asset, never committed
 public/downloads/
 *.apk
