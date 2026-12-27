@@ -1,3 +1,4 @@
+import { aiResumeRoaster } from './aiResumeRoaster';
 import { tidalTrashClash, type Game } from './game';
 import { newslify } from './newslify';
 import { roadToDoomsday, type WebsiteProject } from './roadToDoomsday';
@@ -24,4 +25,5 @@ export const showcases: Showcase[] = [
   { kind: 'game', id: tidalTrashClash.id, game: tidalTrashClash },
   { kind: 'website', id: roadToDoomsday.id, site: roadToDoomsday },
   { kind: 'website', id: newslify.id, site: newslify },
+  { kind: 'website', id: aiResumeRoaster.id, site: aiResumeRoaster },
 ];
